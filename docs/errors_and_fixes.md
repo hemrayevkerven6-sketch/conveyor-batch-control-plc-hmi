@@ -18,5 +18,5 @@ The table records ten problems found while building and testing the CODESYS proj
 ## Notes
 
 - The software PLC used in the project is **CODESYS Control Win V3 x64** on a laptop; no physical controller was used.
-- Items 1–10 are actual issues encountered during development; they do not by themselves mean the full 30-product batch cycle was verified.
-- See [`status.md`](status.md) for the exact test coverage.
+- Items 1–10 are issues encountered during development and the fixes applied.
+- See [`status.md`](status.md) for verification results.

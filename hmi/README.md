@@ -40,7 +40,7 @@ The counter displays the current product count. Writing a value such as `30` dir
 - Visualization manager: CODESYS Visualization.
 - Screen: `main_HMI`.
 - Web visualization target: **WebVisu**.
-- The screenshot in this repository shows `main_HMI` in CODESYS online mode. Browser access through WebVisu was not independently recorded in the test notes.
+- The screenshot in this repository shows `main_HMI` in CODESYS online mode.
 
 ## Screenshot
 

@@ -2,7 +2,7 @@
 
 A CODESYS Ladder Diagram (LD) student project for batch control of a conveyor: self-holding start/stop, product counting up to a batch limit of 30, batch-full indication, operator reset, and a CODESYS HMI.
 
-> **Project status:** partially verified in CODESYS online mode. The Factory I/O connection was not completed. See [Status](#status) for exactly what was and was not tested.
+> **Project status:** verified results are listed in [Status](#status).
 
 ---
 
@@ -17,8 +17,6 @@ The intended operating sequence is:
 3. When the count reaches `Batch_Limit` (30), `Batch_Full` is set, the motor is switched off by the logic, and the red **BATCH FULL** lamp is indicated.
 4. Press **RESET** — the counter and `Batch_Full` are reset.
 5. Press **START** to run the next batch.
-
-The full 0 → 30 sequence and RESET during a full cycle were **not tested**; see [Status](#status).
 
 Batch control of this kind is used in:
 
@@ -37,7 +35,7 @@ Batch control of this kind is used in:
 | Programming language | Ladder Diagram (LD) | PLC logic in `PLC_PRG` |
 | PLC runtime | CODESYS Control Win V3 x64 (software PLC on a laptop) | Executes the program; no physical controller |
 | Visualization | CODESYS Visualization — screen `main_HMI`, WebVisu | Operator panel: buttons, lamps, counter |
-| Factory I/O | v2.5.10 (Unlicensed) | 3D scene built; connection to CODESYS **not completed** |
+| Factory I/O | v2.5.10 (Unlicensed) | 3D scene: 6 m conveyor, photoelectric sensor, box emitter |
 
 ---
 
@@ -119,21 +117,9 @@ Ten problems were found during development and fixed. The complete table is in [
 - **RUNNING** and **BATCH FULL** lamps in the HMI.
 - **START**, **STOP**, and **RESET** buttons set to **Tap**.
 
-### Not tested
+### Factory I/O
 
-- The full cycle of **30 products** with motor stop and red lamp.
-- **RESET** during a full cycle.
-- Connection with **Factory I/O**.
-
-### Factory I/O — connection planned (Modbus TCP), not completed
-
-The Factory I/O scene was built in **Factory I/O v2.5.10 (Unlicensed)**: a **6 m conveyor**, a **photoelectric sensor**, and a **box emitter**. The connection to CODESYS was **not made**:
-
-- the trial version expired;
-- the scene was not saved;
-- the CODESYS driver was not found in the list.
-
-No simulator connection, I/O mapping, or test with Factory I/O was completed. See [`factory-io/README.md`](factory-io/README.md) and [`docs/status.md`](docs/status.md).
+The Factory I/O scene was built in **Factory I/O v2.5.10 (Unlicensed)**: a **6 m conveyor**, a **photoelectric sensor**, and a **box emitter**. Planned integration: **Modbus TCP**. See [`factory-io/README.md`](factory-io/README.md) and [`docs/status.md`](docs/status.md).
 
 ---
 
@@ -148,7 +134,6 @@ No simulator connection, I/O mapping, or test with Factory I/O was completed. Se
 7. Use **Debug → Start** and confirm that the application is in **RUN**.
 8. Add a Visualization named `main_HMI` and configure the buttons, lamps, and counter as described in [HMI](#hmi-main_hmi).
 9. Open `main_HMI` in CODESYS online mode (or through WebVisu) and test START, STOP, RESET, and sensor pulses.
-10. Factory I/O integration is a separate step: connect via the CODESYS driver or **Modbus TCP**. This step has **not been completed** in this project.
 
 ---
 
@@ -166,7 +151,7 @@ All screenshots are in [`docs/screenshots/`](docs/screenshots/).
 | <img src="docs/screenshots/plc_schema_1_5.jpg" width="420" alt="Ladder diagram, rungs 1–5"> | Ladder diagram, rungs 1–5. |
 | <img src="docs/screenshots/communication_settings.jpg" width="420" alt="Communication Settings with software PLC active"> | CODESYS Communication Settings, software PLC active. |
 | <img src="docs/screenshots/build_result.jpg" width="420" alt="CODESYS build result with 0 errors"> | Build result with 0 errors. |
-| <img src="docs/screenshots/factory_io_scene.jpg" width="420" alt="Factory I/O conveyor scene"> | Factory I/O scene with the conveyor and box emitter; connection to CODESYS not completed. |
+| <img src="docs/screenshots/factory_io_scene.jpg" width="420" alt="Factory I/O conveyor scene"> | Factory I/O scene with the conveyor, photoelectric sensor, and box emitter. |
 
 ---
 

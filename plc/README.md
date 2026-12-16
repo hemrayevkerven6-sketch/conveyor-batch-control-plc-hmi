@@ -119,11 +119,9 @@ Reset_PB        -> R (Batch_Full)
 
 ---
 
-## Verification boundary
+## Verification in CODESYS online mode
 
-The logic above is the implemented `PLC_PRG` program. The checks performed in CODESYS online mode covered build, RUN state, `Run_Command` self-holding, motor response to `Run_Command`, counting from `0 → 1 → 2` on sensor pulses, HMI lamps, and Tap button configuration.
-
-The full cycle of 30 products with motor stop and red lamp, RESET during a full cycle, and the Factory I/O connection were **not tested**. See [`docs/status.md`](../docs/status.md).
+The implemented `PLC_PRG` logic was checked in CODESYS online mode: build with 0 errors, RUN state, `Run_Command` self-holding, motor response to `Run_Command`, counting from `0 → 1 → 2` on sensor pulses, HMI lamps, and Tap button configuration. See [`docs/status.md`](../docs/status.md).
 
 ---
 

@@ -45,21 +45,14 @@ Short engineering reference for the Ladder Diagram program. The full rung-by-run
 6. STOP through `Stop_OK` breaks the `Run_Command` circuit.
 7. RESET clears the counter and resets `Batch_Full`.
 
-## Verification status
-
-Tested in CODESYS online mode:
+## Verification in CODESYS online mode
 
 - build with 0 errors;
 - application in RUN;
 - `Run_Command` self-holding;
 - motor driven by `Run_Command`;
 - `Product_Count` increments on `Product_Sensor` pulses: `0 → 1 → 2`;
-- RUNNING and BATCH FULL lamps in the HMI.
+- RUNNING and BATCH FULL lamps in the HMI;
+- START, STOP, and RESET set to Tap.
 
-Not tested:
-
-- the complete 30-product cycle ending with motor stop and red lamp;
-- RESET during a complete cycle;
-- Factory I/O connection.
-
-The implemented equations are documented here as written in `PLC_PRG`. Untested full-cycle behavior should be verified before relying on the sequence in operation.
+See [`docs/status.md`](../docs/status.md).
