@@ -1,0 +1,21 @@
+# CODESYS backups and temporary files
+*.bak
+*.~*
+*.tmp
+*.log
+
+# CODESYS project files are kept out of the repository:
+# they may contain local user paths or credentials
+*.project
+*.project.*
+*_RECOVERED*
+
+# CODESYS build / cache artefacts
+*.precompile
+*.compiled
+*.cache
+*.compileinfo
+
+# OS files
+.DS_Store
+Thumbs.db
