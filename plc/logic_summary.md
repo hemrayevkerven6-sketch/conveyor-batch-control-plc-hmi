@@ -47,12 +47,15 @@ Short engineering reference for the Ladder Diagram program. The full rung-by-run
 
 ## Verification in CODESYS online mode
 
-- build with 0 errors;
+- build with 0 errors, 0 warnings;
 - application in RUN;
 - `Run_Command` self-holding;
 - motor driven by `Run_Command`;
 - `Product_Count` increments on `Product_Sensor` pulses: `0 → 1 → 2`;
 - RUNNING and BATCH FULL lamps in the HMI;
-- START, STOP, and RESET set to Tap.
+- START, STOP, and RESET set to Tap;
+- full batch cycle: count to 30, motor stop, red BATCH FULL lamp, reset with RESET, and start of the next batch with START.
+
+Not verified: connection to Factory I/O. Next step: connect Factory I/O through the CODESYS driver or Modbus TCP and test with the simulator.
 
 See [`docs/status.md`](../docs/status.md).

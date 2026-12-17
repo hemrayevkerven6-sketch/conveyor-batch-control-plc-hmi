@@ -4,16 +4,16 @@ The table records ten problems found while building and testing the CODESYS proj
 
 | # | Problem | Cause | Fix |
 | --- | --- | --- | --- |
-| 1 | Lamp lit the wrong way round | Inverted contact in the lamp rungs | Inversion removed |
-| 2 | Button was not momentary | Toggle instead of Tap | Set to Tap |
-| 3 | STOP started instead of stopping | `Stop_OK` without Tap FALSE | Enabled Tap FALSE |
+| 1 | Lamps lit the wrong way round | Inverted contact (`/`) in the lamp rungs | Removed the inversion (Green from `Conveyor_Motor`, Red from `Batch_Full`) |
+| 2 | Button was not momentary | Toggle instead of Tap | Tap with variable |
+| 3 | STOP started the conveyor instead of stopping it | `Stop_OK` without Tap FALSE | Tap FALSE on STOP |
 | 4 | START did not work after launch | `Stop_OK` without initial `TRUE` | `Stop_OK : BOOL := TRUE` |
-| 5 | Motor did not start after a batch | `Batch_Full` was not reset | R coil on `Batch_Full` driven by `Reset_PB` |
-| 6 | HMI showed an old version | Program was not downloaded | Login with Download |
-| 7 | HMI waited for a connection | Program was not running | Debug → Start |
-| 8 | No connection to the PLC | Software PLC not started | Start PLC, Scan Network |
-| 9 | Project closed after a crash | Editor crash | Restored from RECOVERED, saved as a copy |
-| 10 | Manually writing 30 into the counter does not hold | CTU overwrites the value with its logic | Test through the sensor |
+| 5 | Motor did not start after a batch | `Batch_Full` was not reset | R coil on `Batch_Full` by `Reset_PB` |
+| 6 | HMI showed an old version | Program not downloaded | Login with Download, Start |
+| 7 | HMI waited for a connection | Program not running | Debug → Start |
+| 8 | No connection to the PLC | Soft PLC not running or not found | Start PLC, Scan Network, select the device |
+| 9 | Project closed after a crash | CODESYS editor crash | Restore from RECOVERED, save a copy |
+| 10 | A manually written 30 does not stay in the counter | CTU updates the value with its own logic | Test through the sensor (`Product_Sensor` pulses) |
 
 ## Notes
 

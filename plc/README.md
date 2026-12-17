@@ -121,7 +121,11 @@ Reset_PB        -> R (Batch_Full)
 
 ## Verification in CODESYS online mode
 
-The implemented `PLC_PRG` logic was checked in CODESYS online mode: build with 0 errors, RUN state, `Run_Command` self-holding, motor response to `Run_Command`, counting from `0 → 1 → 2` on sensor pulses, HMI lamps, and Tap button configuration. See [`docs/status.md`](../docs/status.md).
+The implemented `PLC_PRG` logic was checked in CODESYS online mode: build with 0 errors, 0 warnings, RUN state, `Run_Command` self-holding, motor response to `Run_Command`, counting from `0 → 1 → 2` on sensor pulses, HMI lamps, and Tap button configuration.
+
+The full batch cycle was also verified in CODESYS: count to 30, motor stop, red BATCH FULL lamp, reset with RESET, and start of the next batch with START.
+
+Not verified: connection to Factory I/O. See [`docs/status.md`](../docs/status.md).
 
 ---
 
